@@ -1,18 +1,14 @@
 Name:		gnome-bluetooth
 Epoch:		1
-Version:	3.8.2.1
-Release:	3%{?dist}
+Version:	3.14.1
+Release:	1%{?dist}
 Summary:	Bluetooth graphical utilities
 
 Group:		Applications/Communications
 License:	GPLv2+
 URL:		http://live.gnome.org/GnomeBluetooth
-Source0:	http://download.gnome.org/sources/gnome-bluetooth/3.8/gnome-bluetooth-%{version}.tar.xz
+Source0:	http://download.gnome.org/sources/gnome-bluetooth/3.14/gnome-bluetooth-%{version}.tar.xz
 Source1:	61-gnome-bluetooth-rfkill.rules
-
-Patch0:		0001-lib-Fix-a-few-memory-leaks.patch
-Patch1:		0002-lib-Fix-cancellation-handling.patch
-Patch2:		0003-lib-Fix-extraneous-reference-that-could-lead-to-cras.patch
 
 %if 0%{?rhel}
 ExcludeArch:	s390 s390x
@@ -23,6 +19,7 @@ BuildRequires:	dbus-glib-devel
 
 BuildRequires:	intltool desktop-file-utils gettext gtk-doc
 BuildRequires:	itstool
+BuildRequires:	systemd-devel
 
 BuildRequires:	gobject-introspection-devel
 
@@ -33,9 +30,8 @@ Obsoletes:	bluez-gnome <= 1.8
 
 # Otherwise we might end up with mismatching version
 Requires:	%{name}-libs = %{epoch}:%{version}-%{release}
-Requires:	bluez >= 4.42
+Requires:	bluez >= 5.0
 %ifnarch s390 s390x
-Requires:	obexd
 Requires:	pulseaudio-module-bluetooth
 %endif
 
@@ -72,9 +68,6 @@ for writing applications that require a Bluetooth device selection widget.
 
 %prep
 %setup -q
-%patch0 -p1
-%patch1 -p1
-%patch2 -p1
 
 %build
 %configure --disable-desktop-update --disable-icon-update --disable-schemas-compile --disable-compile-warnings
@@ -122,11 +115,6 @@ fi
 %files
 %doc README NEWS COPYING
 %{_bindir}/bluetooth-sendto
-%{_bindir}/bluetooth-wizard
-%dir %{_libdir}/gnome-bluetooth/
-%{_libdir}/gnome-bluetooth/GnomeBluetoothApplet-1.0.typelib
-%{_libdir}/gnome-bluetooth/libgnome-bluetooth-applet.so.*
-%{_libdir}/gnome-bluetooth/plugins/
 %{_datadir}/applications/*.desktop
 %{_datadir}/gnome-bluetooth/
 %{_mandir}/man1/*
@@ -141,7 +129,6 @@ fi
 
 %files libs-devel
 %{_includedir}/gnome-bluetooth/
-%{_libdir}/gnome-bluetooth/libgnome-bluetooth-applet.so
 %{_libdir}/libgnome-bluetooth.so
 %{_libdir}/libgnome-bluetooth.la
 %{_libdir}/pkgconfig/gnome-bluetooth-1.0.pc
@@ -149,6 +136,10 @@ fi
 %{_datadir}/gtk-doc
 
 %changelog
+* Thu Apr 30 2015 Bastien Nocera <bnocera@redhat.com> 3.14.1-1
+- Update to 3.14.1
+Resolves: #1174547
+
 * Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1:3.8.2.1-3
 - Mass rebuild 2013-12-27
 
