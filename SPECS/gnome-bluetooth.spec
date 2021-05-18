@@ -1,12 +1,12 @@
 Name:		gnome-bluetooth
 Epoch:		1
-Version:	3.28.2
-Release:	2%{?dist}
+Version:	3.34.3
+Release:	1%{?dist}
 Summary:	Bluetooth graphical utilities
 
 License:	GPLv2+
 URL:		https://wiki.gnome.org/Projects/GnomeBluetooth
-Source0:	https://download.gnome.org/sources/gnome-bluetooth/3.28/gnome-bluetooth-%{version}.tar.xz
+Source0:	https://download.gnome.org/sources/gnome-bluetooth/3.34/gnome-bluetooth-%{version}.tar.xz
 Source1:	61-gnome-bluetooth-rfkill.rules
 
 %if 0%{?rhel}
@@ -75,7 +75,7 @@ install -m0644 -D %{SOURCE1} $RPM_BUILD_ROOT/usr/lib/udev/rules.d/61-gnome-bluet
 
 %files
 %license COPYING
-%doc README NEWS
+%doc README.md NEWS
 %{_bindir}/bluetooth-sendto
 %{_datadir}/applications/*.desktop
 %{_datadir}/gnome-bluetooth/
@@ -99,6 +99,11 @@ install -m0644 -D %{SOURCE1} $RPM_BUILD_ROOT/usr/lib/udev/rules.d/61-gnome-bluet
 %{_datadir}/gtk-doc
 
 %changelog
+* Tue Nov 03 2020 Bastien Nocera <bnocera@redhat.com> - 3.34.3-1
++ gnome-bluetooth-3.34.3-1
+- Update to 3.34.3
+- Resolves: #1858653
+
 * Mon Aug 13 2018 Troy Dawson <tdawson@redhat.com> - 3.28.2-2
 - Add BuildRequest python3-devel
 
